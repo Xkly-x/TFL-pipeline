@@ -1,0 +1,17 @@
+{
+  "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+  "tasks.max": "1",
+  "topics": "osmonov.osmonov.line_status",
+  "table.name.format": "osmonov_stg.stg_line_status",
+  "primary.key.mode": "kafka",
+  "insert.mode": "upsert",
+  "delete.enabled": "false",
+  "schema.evolution": "none",
+  "transforms": "unwrap",
+  "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+  "transforms.unwrap.add.fields": "op,source.ts_ms",
+  "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "key.converter.schemas.enable": "true",
+  "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "value.converter.schemas.enable": "true"
+}

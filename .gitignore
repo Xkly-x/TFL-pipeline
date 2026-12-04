@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.env
+*.env

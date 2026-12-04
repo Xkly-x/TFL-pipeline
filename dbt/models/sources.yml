@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: core
+    description: Слой Core (DDS), его заполняет DAG final_osmonov_dds
+    schema: osmonov_dds
+    tables:
+      - name: dds_line
+        description: Линии, SCD1
+        columns:
+          - name: line_id
+            data_tests: [not_null, unique]
+      - name: dds_stop
+        description: Остановки, SCD1, включая inferred
+        columns:
+          - name: naptan_id
+            data_tests: [not_null, unique]
+      - name: dds_arrival
+        description: Факт — один прогноз прибытия в одном снимке
+        columns:
+          - name: snapshot_ts
+            data_tests: [not_null]
+          - name: arrival_id
+            data_tests: [not_null]
+          - name: ds
+            data_tests: [not_null]
+          - name: line_id
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('core', 'dds_line')
+                  field: line_id
+          - name: naptan_id
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('core', 'dds_stop')
+                  field: naptan_id
+
+  - name: datamart
+    description: Витрины, которые строят процедуры sp_load_* в DAG final_osmonov_datamart
+    schema: osmonov_datamart
+    tables:
+      - name: dm_line_daily
+      - name: dm_mode_hour

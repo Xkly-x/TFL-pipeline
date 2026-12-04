@@ -1,0 +1,13 @@
+tfl_osmonov:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      dbname: aiacademy
+      schema: osmonov_datamart
+      user: "{{ env_var('DBT_PG_USER') }}"
+      password: "{{ env_var('DBT_PG_PASSWORD') }}"
+      threads: 2
+      connect_timeout: 30

@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: dm_line_daily_dbt
+    description: "Витрина день × линия, считается dbt из Core. Должна совпадать с dm_line_daily из DAG (проверяет тест assert_dm_line_daily_consistent)."
+    columns:
+      - name: ds
+        data_tests: [not_null]
+      - name: line_id
+        data_tests: [not_null]
+      - name: line_name
+        data_tests: [not_null]
+      - name: mode_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['tube', 'dlr', 'overground', 'elizabeth-line']
+              config:
+                severity: warn
+      - name: snapshots
+        description: Сколько снимков прогнозов было за день по линии
+        data_tests: [not_null]
+      - name: arrivals
+        description: Сколько прогнозов прибытия
+        data_tests: [not_null]
+      - name: vehicles
+        description: Сколько разных поездов
+        data_tests: [not_null]
+      - name: avg_wait_min
+        description: Среднее ожидание до прибытия, минуты
+
+      - name: avg_headway_min
+        description: Средний интервал между поездами, минуты
+
+  - name: dm_mode_hour_dbt
+    description: "Витрина день × вид транспорта × час, считается dbt из Core. Должна совпадать с dm_mode_hour из DAG (тест assert_dm_mode_hour_consistent)."
+    columns:
+      - name: ds
+        data_tests: [not_null]
+      - name: mode_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['tube', 'dlr', 'overground', 'elizabeth-line']
+              config:
+                severity: warn
+      - name: hour_of_day
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+              quote: false
+      - name: snapshots
+        data_tests: [not_null]
+      - name: arrivals
+        data_tests: [not_null]
+      - name: stops
+        description: Сколько разных остановок
+        data_tests: [not_null]
+      - name: avg_wait_min
+        description: Среднее ожидание до прибытия, минуты
+      - name: avg_headway_min
+        description: Средний интервал между поездами, минуты
